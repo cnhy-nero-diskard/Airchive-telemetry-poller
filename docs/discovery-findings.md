@@ -340,4 +340,3 @@ not re-queried for it. To re-check any window against the live data:
 ```bash
 airchive anomalies --since 2026-09-15T00:00:00Z --until 2026-09-22T00:00:00Z
 ```
-
