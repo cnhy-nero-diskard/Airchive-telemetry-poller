@@ -7,8 +7,9 @@ only be settled by observation; this file is where the answers live.
 Recorded from `airchive discover` on **2026-08-23**. Both commands are read-only
 and issue no control command.
 
-> **Gate B passed on 2026-08-23.** Everything below is settled except the day
-> boundary, which needs an observation across midnight (task 9.7).
+> **Gate B passed on 2026-08-23.** The day boundary was settled by the first
+> observation across midnight, and unattended operation is closed out in
+> [section 9](#9-unattended-operation--task-97-closed-2026-12-24).
 
 ---
 
@@ -319,3 +320,23 @@ resolved rollover at midnight, and normal intervals for everything else. No
 `UNCHANGED_COUNTER` yet — expected, since the ~303s provider period drifts
 against the 300s poll interval slowly enough that aliasing takes hours to
 surface.
+
+---
+
+## 9. Unattended operation — task 9.7, closed 2026-12-24
+
+Task 9.7 asked for three things. Each is answered from evidence already recorded
+in this repository:
+
+| Requirement | Evidence |
+|---|---|
+| At least 24 hours unattended, across midnight | [operations.md](operations.md#deployment), checked 2026-09-21: 1,567 completed cycles over 5.44 days after the service cutover. That is the full five-minute cadence (5.44 × 288 ≈ 1,567) across five Manila midnights, with no operator in the loop. |
+| A resolved or explicitly unresolved rollover sample | `20260823T160000Z`, `DAY_ROLLOVER_RESOLVED`, reconstructed as 16 Wh ([section 4](#4-the-lg-day-boundary--settled-asiamanila-midnight)). |
+| No negative interval | 0 in the first cross-midnight series ([section 8](#8-series-health-after-the-first-day)). The interval code cannot produce one: a same-day decrease becomes `ANOMALOUS_DECREASE` with a null interval, and a rollover either reconstructs a non-negative sum or stays `DAY_ROLLOVER_UNRESOLVED` (`test_same_day_decrease_never_yields_a_negative_interval`, `test_rollover_never_subtracts_across_midnight`). |
+
+This closeout was written without live project credentials, so the series was
+not re-queried for it. To re-check any window against the live data:
+
+```bash
+airchive anomalies --since 2026-09-15T00:00:00Z --until 2026-09-22T00:00:00Z
+```

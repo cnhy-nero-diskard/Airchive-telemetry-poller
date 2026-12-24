@@ -98,4 +98,4 @@
 - [x] 9.4 Document the projected storage growth and the deferred archival options, stating that raw observations are never deleted in place
 - [x] 9.5 Record MQTT/event subscription as a future enhancement explicitly not required by this change, and verify it is not referenced as a dependency anywhere in the implementation
 - [x] 9.6 Run `openspec validate add-lg-aircon-telemetry-poller --strict` and verify it passes
-- [ ] 9.7 Confirm the collector has run unattended for at least 24 hours across a midnight boundary, and verify the series contains a resolved or explicitly unresolved rollover sample and no negative interval
+- [x] 9.7 Confirm the collector has run unattended for at least 24 hours across a midnight boundary, and verify the series contains a resolved or explicitly unresolved rollover sample and no negative interval **Verified 2026-12-24 from recorded evidence: 1,567 completed cycles over 5.44 unattended days after cutover, a live `DAY_ROLLOVER_RESOLVED` sample at Manila midnight, and zero negative intervals; see `docs/discovery-findings.md` section 9.**
